@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regency: Fallen Bloom — Chapters</title>
+    
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #01010b;
+            --card-bg: rgba(3, 6, 28, 0.7);
+            --accent-blue: #1e3a8b;
+            --accent-blue-bright: #3860d9;
+            --accent-gold: #8fa8c5;
+            --accent-gold-bright: #c4d9f0;
+            --text-primary: #e8eef5;
+            --text-secondary: #7a8fa3;
+            --border-color: rgba(100, 140, 197, 0.12);
+            --border-hover: rgba(100, 140, 197, 0.35);
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 50% 0%, #060e30 0%, #01010b 60%),
+                radial-gradient(circle at 100% 100%, #03051a 0%, #000005 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+
+
+        header {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 2rem;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+            padding-bottom: 2.5rem;
+        }
+
+        .header-logo {
+            width: 200px;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .universe-badge {
+            align-self: flex-start;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 2px;
+            background: rgba(197, 160, 89, 0.03);
+            text-shadow: 0 0 10px rgba(197, 160, 89, 0.1);
+        }
+
+        .title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .sub-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            position: relative;
+        }
+
+        /* Movie billing information styles */
+        .movie-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 1.5px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item:not(:last-child)::after {
+            content: "•";
+            margin-left: 1.5rem;
+            color: rgba(197, 160, 89, 0.3);
+        }
+
+        .meta-badge {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            padding: 2px 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: 2px;
+            letter-spacing: 0px;
+        }
+
+        .movie-info-block {
+            display: block;
+            margin-top: 0.8rem;
+        }
+
+        .synopsis-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .synopsis-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .synopsis {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+
+
+        /* Chapters Layout Grid */
+        .section-header {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .section-header::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(95deg, rgba(197, 160, 89, 0.2) 0%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            z-index: 1;
+        }
+
+        .chapter-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.6rem 1.6rem;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-radius: 3px;
+            transition: all var(--transition-speed) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-gold) 100%);
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        .chapter-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.6),
+                0 0 15px rgba(30, 58, 139, 0.15);
+            background: rgba(6, 12, 45, 0.7);
+        }
+
+        .chapter-card:hover::before {
+            opacity: 1;
+        }
+
+        .chap-num {
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .chap-title {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .chapter-card:hover .chap-title {
+            color: var(--accent-gold-bright);
+        }
+
+        /* Characters Styles */
+        .cast-list {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
+
+        .cast-name {
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+            font-size: 0.95rem;
+        }
+
+        /* Locked Card Styling */
+        .chapter-card.locked {
+            opacity: 0.35;
+            filter: grayscale(100%);
+            border-color: rgba(255, 255, 255, 0.05);
+            background: rgba(10, 1, 1, 0.4);
+        }
+
+        footer {
+            margin-top: 6rem;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(197, 160, 89, 0.08);
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        footer .credits {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 850px) {
+            body {
+                padding: 3rem 1.5rem;
+            }
+            .cast-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .cast-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .chapter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Elegant Header with Movie Description -->
+        <header>
+            <img src="assets/images/Fallen_Bloom.png" alt="Fallen Bloom" class="header-logo">
+            <div class="header-content">
+                <div class="universe-badge">Regency Universe</div>
+                <div class="title-group">
+                    <span class="sub-title">Regency: Fallen Bloom</span>
+                    <h1>FALLEN BLOOM</h1>
+                </div>
+                
+                <!-- Movie-style Billing Metadata -->
+                <div class="movie-meta">
+                    <div class="meta-item"><span class="meta-badge">R</span></div>
+                    <div class="meta-item">Action</div>
+                    <div class="meta-item">Thriller</div>
+                    <div class="meta-item">Crime</div>
+                    <div class="meta-item">Espionage</div>
+                    <div class="meta-item">10 Chapters</div>
+                </div>
+
+                <!-- Description Block -->
+                <div class="movie-info-block">
+                    <div class="synopsis-container">
+                        <p class="synopsis">
+                            In the midst of December 2024, Philippines, Cavite. Shouri a Rasputin member running a quiet internet café stumbles into something far beyond his rank. When a terrified girl named Ayumi hides an encrypted phone in his shop, he uncovers proof that pulls him deep into a war between three secret organizations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chapters Section -->
+        <section>
+            <h2 class="section-header">Chapters</h2>
+            <div class="chapter-grid" id="chapterGrid">
+                <a href="chapter-1.html" class="chapter-card">
+                    <span class="chap-num">Chapter I</span>
+                    <span class="chap-title">The Girl Behind the Lens</span>
+                </a>
+                <a href="chapter-2.html" class="chapter-card">
+                    <span class="chap-num">Chapter II</span>
+                    <span class="chap-title">Somewhere Between Silence and Routine</span>
+                </a>
+                <a href="chapter-3.html" class="chapter-card">
+                    <span class="chap-num">Chapter III</span>
+                    <span class="chap-title">Where the Flowers Keep Growing</span>
+                </a>
+                <a href="chapter-4.html" class="chapter-card">
+                    <span class="chap-num">Chapter IV</span>
+                    <span class="chap-title">The Hours No One Talks About</span>
+                </a>
+                <a href="chapter-5.html" class="chapter-card">
+                    <span class="chap-num">Chapter V</span>
+                    <span class="chap-title">The Phone Left Behind</span>
+                </a>
+                <a href="chapter-6.html" class="chapter-card">
+                    <span class="chap-num">Chapter VI</span>
+                    <span class="chap-title">The Terror Club</span>
+                </a>
+                <a href="chapter-7.html" class="chapter-card">
+                    <span class="chap-num">Chapter VII</span>
+                    <span class="chap-title">The Warehouse Night</span>
+                </a>
+                <a href="chapter-8.html" class="chapter-card">
+                    <span class="chap-num">Chapter VIII</span>
+                    <span class="chap-title">The Last Hour</span>
+                </a>
+                <a href="chapter-9.html" class="chapter-card">
+                    <span class="chap-num">Chapter IX</span>
+                    <span class="chap-title">Hero's End</span>
+                </a>
+                <a href="chapter-10.html" class="chapter-card">
+                    <span class="chap-num">Chapter X</span>
+                    <span class="chap-title">The Garden After Time</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Characters Section -->
+        <section>
+            <h2 class="section-header">Characters</h2>
+            <div class="cast-list">
+                <span class="cast-name">Shouri</span>
+                <span class="cast-name">Panzer</span>
+                <span class="cast-name">Ayumi</span>
+                <span class="cast-name">Yewon</span>
+                <span class="cast-name">Luiz</span>
+                <span class="cast-name">Jayson</span>
+                <span class="cast-name">Benedict</span>
+                <span class="cast-name">Garden Girl</span>
+                <span class="cast-name">Kiri</span>
+                <span class="cast-name">Infernus</span>
+                <span class="cast-name">Tracy</span>
+                <span class="cast-name">Premo</span>
+                <span class="cast-name">Mittoju</span>
+                <span class="cast-name">Outlaws</span>
+            </div>
+        </section>
+
+        <!-- Elegant Footer -->
+        <footer>
+            <div class="credits">REGENCY UNIVERSE PRESENTATION</div>
+            <div>&copy; 2026 FALLEN BLOOM. All Rights Reserved.</div>
+        </footer>
+    </div>
+
+    <!-- Chapter locks script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let unlocks = 1;
+            try {
+                unlocks = parseInt(localStorage.getItem('fallenBloomUnlock')) || 1;
+            } catch (e) {
+                console.warn("localStorage block ignored flag:", e);
+            }
+
+            const cards = document.querySelectorAll('.chapter-card');
+            cards.forEach((card, index) => {
+                let chapNum = index + 1;
+                if (chapNum > unlocks) {
+                    card.classList.add('locked');
+                    card.style.pointerEvents = 'none';
+
+                    const numSpan = card.querySelector('.chap-num');
+                    const titleSpan = card.querySelector('.chap-title');
+                    if (numSpan) numSpan.style.opacity = '0.3';
+                    if (titleSpan) {
+                        titleSpan.innerHTML = '<span style="opacity:0.3;font-size:0.75rem;letter-spacing:2px;">LOCKED</span>';
+                    }
+
+                    card.href = 'javascript:void(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

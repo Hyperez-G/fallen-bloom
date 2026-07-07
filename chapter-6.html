@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6 — The Terror Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/chapter.css">
+</head>
+<body>
+
+    <a href="index.html" class="return-btn">⮜ CHAPTERS</a>
+    <header class="chapter-header">
+        <h1>CHAPTER 6</h1>
+        <h4>THE TERROR CLUB</h4>
+    </header>
+
+    <main id="story-content">
+    </main>
+
+    <script src="data/data_chapt_6.js"></script>
+    <script>
+        const data = window.chapterData || [];
+        const container = document.getElementById('story-content');
+        data.forEach(item => {
+            const div = document.createElement('div');
+            if (item.type === 'action') {
+                div.className = 'script-line scene-action';
+                div.textContent = item.text;
+            } else if (item.type === 'dialogue') {
+                div.className = 'script-line';
+
+                const speakerSpan = document.createElement('span');
+                speakerSpan.className = item.speaker_class;
+                speakerSpan.textContent = item.speaker + ':';
+
+                const space = document.createTextNode(' ');
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'dialogue';
+                textSpan.textContent = item.text;
+
+                div.appendChild(speakerSpan);
+                div.appendChild(space);
+                div.appendChild(textSpan);
+            } else {
+                div.className = 'script-line';
+                div.textContent = item.text;
+            }
+            container.appendChild(div);
+        });
+    </script>
+
+    <div class="end-mark" id="end-mark">
+        <div class="end-mark-label">End of</div>
+        <div class="end-mark-chapter">Chapter 6</div>
+        <a href="index.html" class="finish-btn">
+            <span class="finish-btn-icon">↩</span> Back to Chapters
+        </a>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 80) {
+                // Show end-mark elegantly
+                const endMark = document.getElementById('end-mark');
+                if (endMark && !endMark.classList.contains('visible')) {
+                    endMark.style.display = 'block';
+                    setTimeout(() => endMark.classList.add('visible'), 50);
+                }
+                // Unlock next chapter
+                try {
+                    let currentUnlocks = parseInt(localStorage.getItem('fallenBloomUnlock')) || 1;
+                    let match = window.location.pathname.match(/chapter-(\d+)\.html/);
+                    if (match) {
+                        let thisChapter = parseInt(match[1]);
+                        if (thisChapter >= currentUnlocks) {
+                            localStorage.setItem('fallenBloomUnlock', thisChapter + 1);
+                        }
+                    }
+                } catch (e) {
+                    console.warn('localStorage block ignored:', e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+

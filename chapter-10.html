@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10 — The Garden After Time</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/chapter.css">
+</head>
+<body>
+
+    <a href="index.html" class="return-btn">⮜ CHAPTERS</a>
+    <header class="chapter-header">
+        <h1>CHAPTER 10</h1>
+        <h4>THE GARDEN AFTER TIME</h4>
+    </header>
+
+    <main id="story-content">
+    </main>
+
+    <script src="data/data_chapt_10.js"></script>
+    <script>
+        const data = window.chapterData || [];
+        const container = document.getElementById('story-content');
+        
+        const T0 = "[She stands still for a final moment. Then, she turns and walks back to the sedan. She enters the passenger seat, wet from the rain, and the car doors shut. The three cars drive away, leaving the white flower alone on the doorstep.]";
+        const T1 = "[The girl was the Garden Girl. The one Shouri had spoken to back in December 2024.]";
+        const T2 = "[In the future she will become one of the dangerous dictators of all time. Her people live under strict isolation, and she is praised within her organization as a Demigod.]";
+        const T3 = "[Known as Supreme Leader Kezha.]";
+        const T4 = "[On September 24, 2025, she became the Supreme Leader of the Imperial State of South Paris. Only six days later, she stood before the burned ruins of the café.]";
+        const T5 = "[The Supreme Leader of the Imperial State of South Paris.]";
+        
+        let currentIndex = 0;
+        let shouldFade = false;
+        
+        function createLine(item) {
+            const div = document.createElement('div');
+            let contentText = item.text || "";
+            if (shouldFade && contentText.startsWith('[') && contentText.endsWith(']')) {
+                contentText = contentText.slice(1, -1);
+            }
+            
+            if (item.type === 'action') {
+                div.className = shouldFade ? 'script-line scene-action fade-line' : 'script-line scene-action';
+                div.textContent = contentText;
+            } else if (item.type === 'dialogue') {
+                div.className = shouldFade ? 'script-line fade-line' : 'script-line';
+                
+                const speakerSpan = document.createElement('span');
+                speakerSpan.className = item.speaker_class;
+                speakerSpan.textContent = item.speaker + ':';
+                
+                const space = document.createTextNode(' ');
+                
+                const textSpan = document.createElement('span');
+                textSpan.className = 'dialogue';
+                textSpan.textContent = contentText;
+                
+                div.appendChild(speakerSpan);
+                div.appendChild(space);
+                div.appendChild(textSpan);
+                
+                if (item.translation) {
+                    const transSpan = document.createElement('span');
+                    transSpan.className = 'translation';
+                    transSpan.textContent = ' ' + item.translation;
+                    div.appendChild(transSpan);
+                }
+            } else {
+                div.className = shouldFade ? 'script-line fade-line' : 'script-line';
+                div.textContent = contentText;
+            }
+            return div;
+        }
+
+        function renderUntil(targetText, onReachTarget) {
+            let found = false;
+            let newlyRendered = [];
+            
+            while (currentIndex < data.length) {
+                const item = data[currentIndex];
+                currentIndex++;
+                
+                const lineEl = createLine(item);
+                container.appendChild(lineEl);
+                
+                if (shouldFade) {
+                    newlyRendered.push(lineEl);
+                }
+                
+                if (item.text === targetText) {
+                    found = true;
+                    if (onReachTarget) onReachTarget();
+                    break;
+                }
+            }
+            
+            // Smoothly transition elements that need to fade in
+            if (newlyRendered.length > 0) {
+                setTimeout(() => {
+                    newlyRendered.forEach(el => el.classList.add('visible'));
+                }, 50);
+            }
+            
+            if (!found && targetText === null && onReachTarget) {
+                 onReachTarget();
+            }
+        }
+        
+        function safeScrollToBottom() {
+            try {
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+            } catch (e) {
+                try {
+                    window.scrollTo(0, document.body.scrollHeight);
+                } catch (err) {
+                    console.warn("Scroll failed:", err);
+                }
+            }
+        }
+
+        function createContinueButton(targetText, nextStep) {
+            const btn = document.createElement('button');
+            btn.className = 'interactive-btn';
+            btn.textContent = 'Continue';
+            btn.onclick = () => {
+                btn.style.display = 'none';
+                shouldFade = true;
+                renderUntil(targetText, nextStep);
+                
+                // Allow a small delay for content insertion layout changes before scrolling
+                setTimeout(() => {
+                    safeScrollToBottom();
+                }, 100);
+            };
+            container.appendChild(btn);
+        }
+
+        // Render initially until T0 (Mercedes driving off)
+        renderUntil(T0, () => {
+            createContinueButton(T1, () => {
+                createContinueButton(T2, () => {
+                    createContinueButton(T3, () => {
+                        createContinueButton(T4, () => {
+                            createContinueButton(T5, () => {
+                                createContinueButton(null, () => {
+                                    const endMark = document.querySelector('.end-mark');
+                                    if (endMark) {
+                                        endMark.style.display = 'block';
+                                        setTimeout(() => {
+                                            endMark.classList.add('visible');
+                                            safeScrollToBottom();
+                                        }, 100);
+                                    } else {
+                                        safeScrollToBottom();
+                                    }
+                                });
+                            });
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+
+
+    <script>
+        window.addEventListener('scroll', () => {
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+                try {
+                    let currentUnlocks = parseInt(localStorage.getItem('fallenBloomUnlock')) || 1;
+                    let match = window.location.pathname.match(/chapter-(\d+)\.html/);
+                    if (match) {
+                        let thisChapter = parseInt(match[1]);
+                        if (thisChapter >= currentUnlocks) {
+                            localStorage.setItem('fallenBloomUnlock', thisChapter + 1);
+                        }
+                    }
+                } catch (e) {
+                    console.warn("localStorage block ignored:", e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
